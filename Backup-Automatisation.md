@@ -1,4 +1,5 @@
 >This document describes how to automate the process of backing up (user) files using [*Anacron*](https://wiki.ubuntuusers.de/Cron/#anacron).
+>It is related to *NB*, as it describes how *NB* works behind the scenes. If you just want to use *NB*, you can safely skip this document.
 
 Consider a backup script that is able to backup all relevant user files.
 In order to let backups run automatically, let's say once a day, we need a scheduler that runs this script.
