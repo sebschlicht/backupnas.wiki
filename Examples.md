@@ -1,6 +1,6 @@
 Here are some configuration examples, namely
-1. [SSH example](examples/ssh): backup to a remote machine using SSH access
-1. [Samba example](examples/samba): backup to a remote machine that's running a Samba server (e.g. NAS)
+1. [SSH example](example-ssh): backup to a remote machine using SSH access
+1. [Samba example](example-samba): backup to a remote machine that's running a Samba server (e.g. NAS)
 
 In our examples we assume that a user (*sebschlicht*) wants to backup multiple directories containing:
 * documents (`/data/sebschlicht/documents`)
