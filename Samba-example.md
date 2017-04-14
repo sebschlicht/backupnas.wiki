@@ -1,6 +1,5 @@
 **Preliminary**
->If you want to dig into this example and haven't read the [examples overview](examples) yet, you may want to read it first.  
->It describes the overall setting including what we want to achieve.
+>If you want to dig into this example and haven't read the [examples overview](examples) yet, you may want to read it first. It describes the overall setting including what we want to achieve.
 
 # Setup
 
