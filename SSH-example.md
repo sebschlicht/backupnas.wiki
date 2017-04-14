@@ -1,8 +1,7 @@
 **Preliminary**
->If you want to dig into this example and haven't read the [examples overview](examples) yet, you may want to read it first.  
->It describes the overall setting including what we want to achieve.
+>If you want to dig into this example and haven't read the [examples overview](examples) yet, you may want to read it first. It describes the overall setting including what we want to achieve.
 
-# Setup
+# SSH setup
 
 In order to push the listed directories to a remote machine (*pi*) via SSH, we have to specify the remote machine.
 We simply set `NB_SSH_REMOTE` in the *NB* configuration file.
