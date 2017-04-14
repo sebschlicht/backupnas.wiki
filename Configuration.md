@@ -1,7 +1,7 @@
 *NB* supports up to three types of configuration files:
-1. *NB* configuration files (`.config`)
-1. <small>[optional]</small> mapping files (`.map`)
-1. <small>[optional]</small> exclusion files (`.ignore`)
+1. *NB* configuration files (`.config`): Specifies general configuration options.
+1. <small>[optional]</small> mapping files (`.map`): Maps backup source paths to their destination path.
+1. <small>[optional]</small> exclusion files (`.ignore`): Allows to define exclusion patterns.
 
 ## *NB* Configuration
 
