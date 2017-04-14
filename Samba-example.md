@@ -1,7 +1,7 @@
 **Preliminary**
 >If you want to dig into this example and haven't read the [examples overview](examples) yet, you may want to read it first. It describes the overall setting including what we want to achieve.
 
-# Setup
+# Samba setup
 
 To push the listed directories to a Samba server's (*pi*) share (*sebschlicht*), we first have to mount the share, e.g. to `/mnt/nas.pi`.
 To do so, we add a entry to *fstab* using *cifs*
