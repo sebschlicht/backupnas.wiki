@@ -64,4 +64,4 @@ The next time the user logs into his account and backups haven't been made for a
 
 ## Related
 
-* [NAS Setup Instructions](nas-setup.md): See how to setup a NAS based on a Samba server that allows user-private and public shares.
+* [HowTo: Setup a Samba server](HowTo:-Setup-a-NAS-using-Samba): See how to setup a NAS based on a Samba server that allows user-private and public shares.
