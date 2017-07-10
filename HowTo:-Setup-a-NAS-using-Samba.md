@@ -36,7 +36,7 @@ Subsections will point at the Samba config.
 The Samba configuration file is located at:
 `/etc/samba/smb.conf`
 
-1. At first, create a directory where the whole NAS resides in, e.g. `/nas`.  
+1. At first, create a directory where the whole NAS resides in, e.g. `/nas` or `/mnt/nas` if you're using an external storage device.  
    We call this directory the NAS root.
     
        sudo mkdir /nas
@@ -64,7 +64,7 @@ The Samba configuration file is located at:
 1. Create a folder in the NAS root, where the user's data should be stored and set appropriate permissions.
 
        sudo mkdir <path>
-       sudo chown -R <user>:<user> <path>
+       sudo chown <user>:<user> <path>
        sudo chmod 700 <path>
 
 1. Create the respective Samba user.
@@ -94,11 +94,12 @@ The Samba configuration file is located at:
 ### Create Semi-Public Share
 
 To create a share that all authenticated users can access, follow the following steps.
+These steps can also be used to create public shares, if you slightly modify the share's Samba config section, as stated in step 2.
 
 1. Create a folder in the NAS root, where the semi-public data should be stored and set appropriate permissions.
 
        sudo mkdir <path>
-       sudo chown -R nas:nas <path>
+       sudo chown nas:nas <path>
        sudo chmod 777 <path>
 
 1. Now add the public share to the Samba config using the following template:
@@ -117,7 +118,7 @@ To create a share that all authenticated users can access, follow the following 
 **Explanation**
 * The `mask` directives ensure that all users can access the files on disk level.
 * The `force` directives let all files be owned by `nas:nas` on disk.
-* The `guest` directive prohibits access without any login but you may also enable it.
+* The `guest` directive prohibits access without any login. You may also enable it, to make it a public share.
 
 ## Resources
 
