@@ -11,7 +11,7 @@ You can install it via
 
 and add its user to the NAS user's group
 
-    sudo adduser minidlna www-data
+    sudo adduser minidlna nas
 
 ## Configuration
 
