@@ -71,21 +71,23 @@ The Samba configuration file is located at:
 
        sudo smbpasswd -a <user>
 
-1. Now add a share for the user's folder to the Samba config using the following template:
+1. Now add a share for the user's folder to the [Samba config](#configuration) using the following template:
 
        [<user>]  
          path = <path>  
          comment = Private share for user <user>.  
          valid users = <user>
-         writeable = yes
+         write list = <user>
          create mask = 0644  
          directory mask = 0755  
          guest ok = no
    
    **Explanation**
-   * The `valid users` directive limits the access to the user that the share has been created for.
-   * The `mask` directives ensure that the permissions of new files (and directories) match the default file permissions when working on disk.
-   * `writeable` activates write access for valid users. On a backup system this *may not* be desired! 
+   * `valid users` and `guest ok` limit the access to the user which the share has been created for
+   * `write list` activates write access for specified users, on a backup system this *may not* be desired! 
+   * `mask` directives ensure that permissions of new files/directories match the default file permissions when working on disk, as specified in `fstab`
+   
+   Hint: Use the `copy` directive to inherit properties of existing shares.
 
 1. Restart the Samba server to apply the config changes.
 
