@@ -7,11 +7,11 @@ A Samba share should make the files available to the respective user.
 We call these shares private.
 
 Some files, however, do not (strongly) belong to a particular user.
-Think of digitalized series, drivers or holiday pictures.
+Think of ripped series, drivers or holiday pictures.
 A Samba share should make the files available to all authenticated users.
 We call these shares semi-public.
 
-Though you might not want the exact setup (e.g. private shares to be writeable or semi-public shares) these instructions may help you to get things started.
+Though you might not want the exact setup (e.g. private shares to be writable or semi-public shares) these instructions may help you to get things started.
 
 ## Installation
 
@@ -23,7 +23,9 @@ To install the Samba server simply use `apt-get`.
 
 If you want to put the NAS on a hard disk with NTFS, you can use the following *fstab* entry as a *starting point* that depends on the [*ntfs-3g* driver](http://www.tuxera.com/community/ntfs-3g-manual/).
 
-    UUID=...   /mnt/nas/main ntfs-3g windows_names,permissions,defaults,auto,locale=de_DE.utf8
+*/etc/fstab*:
+
+    UUID=...   /mnt/nas/main ntfs-3g windows_names,permissions,defaults,noauto,locale=de_DE.utf8
 
 ## Configuration
 
@@ -32,19 +34,15 @@ This section describes how to set up the Samba server.
 User files will be owned by the respective user.
 Semi-public files will be owned by a virtual NAS user.
 
-Subsections will point at the Samba config.  
-The Samba configuration file is located at:
-`/etc/samba/smb.conf`
-
-1. At first, create a directory where the whole NAS resides in, e.g. `/nas` or `/mnt/nas` if you're using an external storage device.  
+1. At first, create a directory where the whole NAS resides in, e.g. `/mnt/nas` if you're using an external storage device.  
    We call this directory the NAS root.
     
-       sudo mkdir /nas
+       sudo mkdir /mnt/nas
    
    If the directory isn't by default, let it be owned by root and apply 755 permissions:
    
-       sudo chown root:root /nas
-       sudo chmod 755 /nas
+       sudo chown root:root /mnt/nas
+       sudo chmod 755 /mnt/nas
 
 1. Create the virtual NAS user, e.g. `nas`, that owns the semi-public files (both a system user with disabled login and a Samba user).
 
@@ -71,7 +69,9 @@ The Samba configuration file is located at:
 
        sudo smbpasswd -a <user>
 
-1. Now add a share for the user's folder to the [Samba config](#configuration) using the following template:
+1. Now add a share for the user's folder to the Samba config using the following template.
+
+   */etc/samba/smb.conf*:
 
        [<user>]  
          path = <path>  
@@ -85,7 +85,7 @@ The Samba configuration file is located at:
    **Explanation**
    * `valid users` and `guest ok` limit the access to the user which the share has been created for
    * `write list` activates write access for specified users, on a backup system this *may not* be desired! 
-   * `mask` directives ensure that permissions of new files/directories match the default file permissions when working on disk, as specified in `fstab`
+   * `mask` directives ensure that permissions of new files/directories match the default file permissions when working on disk, as specified in `/etc/fstab`
    
    Hint: Use the `copy` directive to inherit properties of existing shares.
 
@@ -105,6 +105,8 @@ These steps can also be used to create public shares, if you slightly modify the
        sudo chmod 777 <path>
 
 1. Now add the public share to the Samba config using the following template:
+
+   */etc/samba/smb.conf*:
 
        [public]
          path = /nas/all
