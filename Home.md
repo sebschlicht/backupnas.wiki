@@ -1,6 +1,6 @@
 This wiki serves two purposes:
 
-1. NAS backup script documentation (this project)
+1. NAS backup script documentation (project documentation)
 1. NAS setup documentation via HowTo series
 
 ## NAS Backup Script
@@ -13,11 +13,11 @@ If you want more comprehensive examples to get the big picture, choose between o
 
 If you're interested in what else is possible, refer to the [configuration page](configuration).
 
-## NAS Setup
+## NAS Setup Series
 
-In case you're interested in how to setup your NAS, you might find the following HowTo series and referred resources useful.
+In case you're interested in how to setup your NAS, you might find the following HowTo series and linked resources useful.
 This setup is intended for but certainly not limited to the *Raspberry Pi 3 B*.
 
-1. [Basic Setup of Samba-based NAS](HowTo:-Setup-a-NAS-using-Samba)
-1. [Mirror NAS data](HowTo:-Mirror-NAS-to-second-external-storage)
-1. [Setup DLNA for media access via smartTV](HowTo:-Setup-miniDLNA-for-access-via-smartTV)
+1. [Basic Setup of Samba-based NAS](../HowTo:-Setup-a-NAS-using-Samba)
+1. [Mirror NAS data](../HowTo:-Mirror-NAS-to-second-external-storage)
+1. [Setup DLNA for media access via smartTV](../HowTo:-Setup-miniDLNA-for-access-via-smartTV)
