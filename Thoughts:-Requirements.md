@@ -31,6 +31,7 @@ Requirements are split up into three groups:
 
 * The NAS MUST authenticate users to ensure they're allowed to access the NAS.
 * It MUST be able to limit write and SHOULD be able to limit read access of certain directories to certain users.
+* It SHOULD encrypt incoming and outgoing traffic.
 * It COULD be able to match Linux users on the filesystem to Windows users accessing the NAS and vice versa.
 
 ## Setup: Samba@RaspberryPi
@@ -50,4 +51,5 @@ Availability       | undo        | SHOULD   | Failed | propose: weekly backup ro
 Security           | auth        | MUST     | Ok     | Samba config (`guest ok`), SSH
 Security           | rights-w    | SHOULD   | Ok     | Samba config (`write list`)
 Security           | rights-r    | COULD    | Ok     | Samba config (`valid users`)
+Security           | encryption  | SHOULD   | Failed | propose: Samba config (`encryption`)
 Security           | rights-linux | COULD   | Ok     | Samba (maps Samba users to system users)
