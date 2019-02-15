@@ -30,24 +30,24 @@ Requirements are split up into three groups:
 ### Security
 
 * The NAS MUST authenticate users to ensure they're allowed to access the NAS.
-* It SHOULD be able to limit write and COULD be able to limit read access of certain directories to certain users.
+* It MUST be able to limit write and SHOULD be able to limit read access of certain directories to certain users.
 * It COULD be able to match Linux users on the filesystem to Windows users accessing the NAS and vice versa.
 
 ## Setup: Samba@RaspberryPi
 
-Requirements Group | Requirement | Priority | Solution
------------------- | ----------- | -------- | --------
-Compatibility      | universal   | SHOULD   | 
-Compatibility      | used-os     | MUST     | 
-Compatibility      | linux-mount | SHOULD   | 
-Compatibility      | ssh-admin   | SHOULD   | Pi@raspbian
-Compatibility      | ssh-rw      | SHOULD   | 
-Availability       | available   | SHOULD   | Pi (low power consumption) and sleepable hard drive
-Availability       | remote      | COULD    | FritzBox! VPN
-Availability       | backup      | MUST     | RAID-0 on second NAS system / hard drive
-Availability       | backup-new  | SHOULD   | cronjob to sync systems / hard drives
-Availability       | undo        | SHOULD   | 
-Security           | auth        | MUST     | 
-Security           | rights-w    | SHOULD   | 
-Security           | rights-r    | COULD    | 
-Security           | rights-linux | COULD   | 
+Requirements Group | Requirement | Priority | Status | Solution
+------------------ | ----------- | -------- | ------ | --------
+Compatibility      | universal   | SHOULD   | Ok     | SMB protocol
+Compatibility      | used-os     | MUST     | Ok     | SMB protocol
+Compatibility      | linux-mount | SHOULD   | Ok     | `cifs-utils`
+Compatibility      | ssh-admin   | SHOULD   | Ok     | Raspbian on Pi, using SSH keys
+Compatibility      | ssh-rw      | SHOULD   | Ok     | proper file permissions
+Availability       | available   | SHOULD   | Ok     | Pi (low power consumption) and hard drive with sleep mode
+Availability       | remote      | COULD    | Ok     | VPN
+Availability       | backup      | MUST     | Ok     | "RAID-1" (mirroring) on second NAS / hard drive
+Availability       | backup-new  | SHOULD   | Ok     | cronjob to sync data root folders
+Availability       | undo        | SHOULD   | Failed | propose: weekly backup rotation, keep up to 4 versions
+Security           | auth        | MUST     | Ok     | Samba config (`guest ok`), SSH
+Security           | rights-w    | SHOULD   | Ok     | Samba config (`write list`)
+Security           | rights-r    | COULD    | Ok     | Samba config (`valid users`)
+Security           | rights-linux | COULD   | Ok     | Samba (maps Samba users to system users)
