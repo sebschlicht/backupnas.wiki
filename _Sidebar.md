@@ -9,3 +9,7 @@
 * [Basic Setup of Samba-based NAS](./HowTo:-Setup-a-NAS-using-Samba)
 * [Mirror NAS data](./HowTo:-Mirror-NAS-to-second-external-storage)
 * [Setup DLNA for media access via smartTV](./HowTo:-Setup-miniDLNA-for-access-via-smartTV)
+
+## For Developers
+
+* [Backup Automation Realization](backup-automatisation)
