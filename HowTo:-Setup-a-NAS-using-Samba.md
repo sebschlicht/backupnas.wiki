@@ -1,5 +1,6 @@
->This document describes the process of installing and configuring a Samba server to be used as a NAS in a home network.  
->In contrast to common instruction sets out there, this document aims to put a higher focus on security.
+>This document describes the process of setting up a Samba server as NAS in your home network.
+>
+>In contrast to common instruction sets out there, this document aims to put a higher focus on security, i.e. users won't be able to read/write files of others - neither using Samba nor via operating on disk.
 
 We start from a clean filesystem that multiple users want to backup their data to, securely.
 All those files should be owned by the respective user on filesystem level.
@@ -123,6 +124,10 @@ These steps can also be used to create public shares, if you slightly modify the
 * The `mask` directives ensure that all users can access the files on disk level.
 * The `force` directives let all files be owned by `nas:nas` on disk.
 * The `guest` directive prohibits access without any login. You may also enable it, to make it a public share.
+
+## Future Work
+
+* look into [Samba traffic encryption](https://serverfault.com/questions/657942/encrypting-smb-traffic-with-samba) to protect against sniffing
 
 ## Resources
 
