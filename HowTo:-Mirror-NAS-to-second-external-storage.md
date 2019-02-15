@@ -1,4 +1,10 @@
-To further protect your data against loss, you may want to mirror the data stored inside your NAS to a (second) external storage.
+Once your NAS becomes the central location for backups in your home network you might want to protect yourself against data loss.
+You should store your data redundantly to avoid losing data in your backup system in case of a single disk failure.
+For example, you could mirror the data to an external storage such as an external hard drive.
+
+This particularly useful if your NAS stores all its data on an external hard drive anyway because it's more likely to fail.
+If your NAS is based on a single-board computer this will be most likely the case, due to insufficient internal storage.
+A bonus feature is the ability to take away the second external storage, leaving your NAS and all its services intact.
 
 Let's say you have an external storage mounted to `/mnt/nas/primary` where your NAS data resides in.
 
