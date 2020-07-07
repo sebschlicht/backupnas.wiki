@@ -1,46 +1,57 @@
-*NB* supports up to three types of configuration files:
-1. *NB* configuration files (`.config`): Specifies general configuration options.
-1. <small>[optional]</small> mapping files (`.map`): Maps backup source paths to their destination path.
-1. <small>[optional]</small> exclusion files (`.ignore`): Allows to define exclusion patterns.
+*NB* supports three types of configuration files:
+
+Configuration File | Description | Default Location
+------------------ | ----------- | ----------------
+*NB* configuration | backup location | `~/.nb/config`
+mapping file       | map local paths to backup destinations | `~/.nb/mapping`
+inclusion/exclusion files | include/exclude files | `~/.nb/include`, `~/.nb/exclude`
+
+Automatically scheduled backup runs expect the configuration files to be placed at their default locations.
+Alternating paths can be passed in manual runs using the respective command line options.
 
 ## *NB* Configuration
 
 The *NB* configuration is the main configuration file.
-
-Here you can specify which mapping file and/or exclusion file to use, if you want to use them.  
-You can also specify a mountpoint that should be mounted prior to backing up files.
+It allows to specify the backup locations and how to connect.
 
 The following table lists all options that are available.
 
-Option | Default Value | Description
------- | ------------- | -----------
-NB_MAPPING_FILE | none | Path to the mapping file. If you don't specify a mapping file, you have to pass both the source and the destination path to the script directly.
-NB_EXCLUSION_FILE | none | Path to the exclusion file.
-NB_MOUNTPOINT | none | Mount point to be mounted prior to the backup.
-NB_SAMBA_USER | none | Samba user to use when mounting a Samba share mount point. The user will be prompted for the password. If you don't want to have to enter a password, specify the credentials in the *fstab* entry instead.
-NB_SSH_REMOTE | none   | Remote machine to backup files to via SSH.
-NB_SSH_USERNAME | none | Name of the remote user to login to via SSH. Only necessary if local and remote usernames differ.
-NB_DRY_RUN | false     | Dry run flag. If set to `true` no changes will be performed. A summary of changes (that weren't made) will still be printed.
+Option      | Description
+----------- | -----------
+BACKUP_LOCATION | path to the backup destination; this can be a local path or the path on the remote machine, if specified
+REMOTE_HOST | remote machine to store the backup to (omit for a local backup)
+REMOTE_USER | user on the remote machine to login as (omit for a local backup)
 
 ## Mapping File
 
-The mapping file allows to map local directories, that should be backed up, to their backup destination.
-Thus it's used to backup multiple directories.
+Each line in the mapping file maps a local directory to its local or remote backup destination.
+The backup destination can either be relative (to the backup location) or an absolute path.
 
-Each line in the mapping file maps a local directory to its (remote) backup destination.
-For example, the first entry in the SSH example mapping file (`ssh.map`)
+Refer to the following examples as guidance:
 
-    /data/sebschlicht/documents/ /mnt/nas/main/backup/sebastian/documents
+    # backup local directory to `all-images` folder inside backup location
+    /data/images/ all-images
+    # backup local directory to folder outside of the backup location
+    /data/videos/ /mnt/nas/primary/backup/all/videos
 
-tells *NB* to backup all the files in `/data/sebschlicht/documents` to the backup location `/mnt/nas/main/backup/sebastian/documents`.
+## Inclusion File
 
-By default both the source and destination paths are local paths.
-However, if you specify a remote machine as in the SSH example, the destination path is a path on the remote machine.
+The inclusion file allows to include file in the backup that would have normally been excluded, e.g. hidden files.
+Each line in the file represents a file path pattern, matching files will be included in the backup.
+The specified inclusion file is applied to each mapping configured.
+
+This is a built-in feature of *rsync*.
+See `man rsync` for details.
+
+Refer to the [usage page](Usage.md) to see how to specify an inclusion file.
 
 ## Exclusion File
 
 The exclusion file allows to exclude files from the backup.
-Each line in the file represents a filename pattern, matching files will be excluded from the backup.
+Each line in the file represents a file path pattern, matching files will be excluded from the backup.
+The specified exclusion file is applied to each mapping configured.
 
 This is a built-in feature of *rsync*.
 See `man rsync` for details.
+
+Refer to the [usage page](Usage.md) to see how to specify an exclusion file.

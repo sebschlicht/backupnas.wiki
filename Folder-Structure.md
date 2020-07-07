@@ -9,8 +9,6 @@ It roughly looks like this:
     --Pictures/
     --Videos/
 
-    TODO: WIP, does not reflect the current implementation
-
 This is a great starting point, for it should contain all your personal data.
 That's why the default configuration will backup your entire home directory.
 
@@ -19,6 +17,6 @@ For this reason, home directory subfolders such as `Dropbox` or `Google Drive` w
 
 If you're using `git` for some of your projects, these will be stored remotely but it's unclear if this is the most recent version.
 You may want to exclude these projects and manually ensure that you've pushed the most recent version.
-Alternatively, you may want to exclude `.git` index folders for comparing huge amounts of small files with a remote backup location one-by-one is highly inefficient.
+Alternatively, you may want to exclude `.git` index folders, for comparing and transferring huge numbers of small files one-by-one remotely is highly inefficient.
 
 TODO: can we speed this up by bulking particular folders?

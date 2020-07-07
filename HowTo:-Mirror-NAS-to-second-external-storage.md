@@ -1,15 +1,9 @@
-Once your NAS becomes the central location for backups in your home network you might want to protect yourself against data loss.
-You should store your data redundantly to avoid losing data in your backup system in case of a single disk failure.
-For example, you could mirror the data to an external storage such as an external hard drive.
+Once you configure backups to a remote machine on multiple devices, this machine becomes the central backup location.
+You might want to protected yourself from data loss on this machine, e.g. by mirroring the data to an external storage.
+This is particularly true, if your backup machine is a single-board computer that stores the backup on an external USB drive already.
 
-This particularly useful if your NAS stores all its data on an external hard drive anyway because it's more likely to fail.
-If your NAS is based on a single-board computer this will be most likely the case, due to insufficient internal storage.
-A bonus feature is the ability to take away the second external storage, leaving your NAS and all its services intact.
-
-Let's say you have an external storage mounted to `/mnt/nas/primary` where your NAS data resides in.
-
-Now plug in another external storage and mount it to `/mnt/nas/secondary`, for example.
-You could now use `rsync` to mirror the first external storage (or any of its directories) to the second one.
+Assume you have an external storage mounted to `/mnt/nas/primary` where your NAS data resides in.
+We could plug in another external storage, mount it to `/mnt/nas/secondary` and configure a crobjob to synchronize the drives on a regular basis.
 
 For convenience, open *root*'s crontab
 

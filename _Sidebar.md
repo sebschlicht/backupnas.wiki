@@ -1,15 +1,13 @@
-## Project Documentation
+## Documentation
 
 * [Getting Started (README)](../#getting-started)
-* [Example Configurations](examples)
-* [Configuration Specification](configuration)
+* [Further Configuration](configuration)
+* [Command Line Usage](usage)
 
-## HowTo Series
+## Related
 
-* [Basic Setup of Samba-based NAS](./HowTo:-Setup-a-NAS-using-Samba)
-* [Mirror NAS data](./HowTo:-Mirror-NAS-to-second-external-storage)
-* [Setup DLNA for media access via smartTV](./HowTo:-Setup-miniDLNA-for-access-via-smartTV)
+* [Setup your own NAS](https://github.com/sebschlicht/ansible-nas)
 
 ## For Developers
 
-* [Backup Automation Realization](realization-of-backup-automation)
+* [Automated Backups](realization-of-backup-automation)
