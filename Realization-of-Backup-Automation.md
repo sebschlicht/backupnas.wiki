@@ -24,7 +24,7 @@ Due to the design of *rsync*, each line in this file (i.e. mapping) results in a
 
 ### Provide Meaningful Defaults
 
-Meaningful defaults include inclusion and exclusion files that work for most users and *rsync* flags that fit the task at hand.
+Meaningful defaults include an inclusion and exclusion of files that work for most users and *rsync* flags that fit the task at hand.
 
 #### Files
 
@@ -36,15 +36,27 @@ Some directories, however, probably should not be covered by a user's own backup
 * Dropbox, Google Drive or Owncloud/Nextcloud folders are usually synchronized to the respective service automatically.
 * Locally checked out Git repositories are largely synchronized with their remote(s). Especially the Git index with its numerous (tiny) files causes a performance penalty.
 
-TODO: can we speed up the process for small files by TAR balling particular folders?
-
 #### Flags
 
 The following table lists all the *rsync* flags that are used by the *NB* backup script.
 
 Flag | Description / Reasoning
 ---- | -----------------------
-TODO
+| Output
+-h   | use human readable numbers
+-i   | show change summary
+--progress | show progress during transfer
+| Transfer Options
+-r   | recursive
+-l   | copy soft symlinks as-is
+-p   | preserve permissions
+-t   | preserve modification times
+-g   | preserve group
+-o   | preserve owner
+-D   | preserve devices and special files
+-s   | no space-splitting
+-u   | update files (skip if target existing and newer)
+-z   | file compression during transfer
 
 ## Anacron in User Mode
 
