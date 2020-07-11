@@ -2,21 +2,67 @@
 >
 >This document is related to *NB*, as it describes how *NB* works behind the scenes. Hence it's **not intended for users** but developers who want to adopt concepts or contribute.
 
-Consider a backup script that is able to backup all relevant user files.
-In order to let backups run automatically, e.g. on a daily basis, we need a scheduler that runs this script.
-Due to file permissions, we need to run the backup script as the user that's owning the files.
+*NB* should support users in backing up their personal files in two ways:
 
-A default crontab is executed in user mode.
-However, cron doesn't execute missed jobs, thus backups could be skipped for multiple days even if the user is actually working on the computer.
-This violates the given requirements.
+* use *rsync*, hidden by a convenient wrapper
+  * allow to specify multiple source directories
+  * provide meaningful defaults (include/exclude, flags)
+* automate this process to a maximum extent
+  * backup user files on a daily basis or, if missed, ASAP
+  * public-key SSH authentication
 
-Anacron solves this issue but is executed as root.
-We could use `su` to act as the intended user, but if you're using a password-protected SSH key to login to the remote machine it get's fuzzy:
-Indeed, the user is prompted to unlock the key but the authentication window doesn't look as usual and the password isn't cached between the mappings.
+## Rsync Wrapper
 
-A solution is to use anacron in the user mode.
+The first aim of *NB* is to provide a convenient *rsync* wrapper.
+It should allow to specify multiple backup source directories in a single call and provide meaningful defaults for *rsync* parameters.
+
+### Mapping
+
+The mapping files specifies pairs of backup source and backup target directories (mappings) that will be synchronized via *rsync*.
+For convenience, the target directory can be specified relative to a globally configured backup destination.
+Due to the design of *rsync*, each line in this file (i.e. mapping) results in a *rsync* call behind the scenes.
+
+### Provide Meaningful Defaults
+
+Meaningful defaults include inclusion and exclusion files that work for most users and *rsync* flags that fit the task at hand.
+
+#### Files
+
+Nearly all UNIX-based systems ship with a folder structure that stores all user data in dedicated folders inside the home directory.
+This directory will serve well as a starting point.
+
+Some directories, however, probably should not be covered by a user's own backup:
+
+* Dropbox, Google Drive or Owncloud/Nextcloud folders are usually synchronized to the respective service automatically.
+* Locally checked out Git repositories are largely synchronized with their remote(s). Especially the Git index with its numerous (tiny) files causes a performance penalty.
+
+TODO: can we speed up the process for small files by TAR balling particular folders?
+
+#### Flags
+
+The following table lists all the *rsync* flags that are used by the *NB* backup script.
+
+Flag | Description / Reasoning
+---- | -----------------------
+TODO
 
 ## Anacron in User Mode
+
+The following section describes why and how Anacron has been choosen as a scheduler for the *NB* backup script.
+
+### Motivation
+
+Consider a backup script that is able to backup all relevant user files.
+In order to let backups run automatically, e.g. on a daily basis, we need a scheduler that runs this script.
+Due to file permissions and security reasons, we must run the backup script as the user that's owning the files.
+
+Cron is executed in user mode but only runs at a specified time / reboot. Missed jobs are not executed at all.
+Backups may skip multiple days even if the user is actually using the machine every day but at the 'wrong' time.
+
+Anacron executes missed jobs but is executed as root. This leads to undesired effects in the SSH authentication process.
+A solution is to use anacron in the user mode.
+
+### Setup
 
 1. To set up a user anacrontab create the anacron files and directories in the user's home:
 
@@ -54,6 +100,6 @@ In order to test if the everything is working as expected, run anacron in foregr
 
        /usr/sbin/anacron -s -t ${HOME}/etc/anacrontab -S ${HOME}/var/spool/anacron -dfn
 
-## Resources
+### Resources
 
-* [Anacron in User Mode](http://askubuntu.com/questions/235089/how-can-i-run-anacron-in-user-mode)
+* [Run Anacron in User Mode](http://askubuntu.com/questions/235089/how-can-i-run-anacron-in-user-mode)
