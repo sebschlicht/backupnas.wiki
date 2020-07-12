@@ -6,8 +6,9 @@ Configuration File | Description | Default Location
 mapping file       | map local paths to backup destinations | `~/.nb/mapping`
 inclusion/exclusion files | include/exclude files | `~/.nb/include`, `~/.nb/exclude`
 
-Automatically scheduled backup runs expect the configuration files to be placed at their default locations.
-Alternating paths can be passed in manual runs using the respective command line options.
+The scheduled runs of *NB* expect the configuration files to be placed at their default locations.
+
+*Power Users*: Alternating paths can be passed in manual runs or the anacrontab using the respective [command line options](usage).
 
 ## *NB* Configuration
 
@@ -43,8 +44,6 @@ The specified inclusion file is applied to each mapping configured.
 This is a built-in feature of *rsync*.
 See `man rsync` for details.
 
-Refer to the [usage page](Usage.md) to see how to specify an inclusion file.
-
 ## Exclusion File
 
 The exclusion file allows to exclude files from the backup.
@@ -53,5 +52,3 @@ The specified exclusion file is applied to each mapping configured.
 
 This is a built-in feature of *rsync*.
 See `man rsync` for details.
-
-Refer to the [usage page](Usage.md) to see how to specify an exclusion file.
