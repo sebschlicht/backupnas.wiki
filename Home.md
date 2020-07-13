@@ -10,7 +10,7 @@ In order to backup your files to a remote machine, you first have to have such a
 Regarding *NB*, you can use any device that allows remote SSH access, for example any Raspberry Pi.
 Of course, you may also use standalone computers, servers, you name it.
 
-To get a fully featured NAS with a minimal setup time, refer to my [NAS setup guide](https://github.com/sebschlicht/ansible-nas).
+To get a fully featured NAS with a minimal setup time, refer to my [NAS setup script/guide](https://github.com/sebschlicht/ansible-nas).
 
 ## Development
 
